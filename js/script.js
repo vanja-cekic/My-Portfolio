@@ -28,6 +28,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const cvDropdown = document.getElementById('hero-cv');
+    const cvToggle = cvDropdown.querySelector('summary');
+
+    cvDropdown.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && cvDropdown.open) {
+            event.preventDefault();
+            cvDropdown.open = false;
+            cvToggle.focus();
+        }
+    });
+
+    cvDropdown.querySelectorAll('a[download]').forEach((link) => {
+        link.addEventListener('click', () => {
+            cvDropdown.open = false;
+            cvToggle.focus();
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (cvDropdown.open && !cvDropdown.contains(event.target)) {
+            cvDropdown.open = false;
+        }
+    });
+
     // Sticky Navbar
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
