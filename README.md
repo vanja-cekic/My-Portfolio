@@ -26,4 +26,4 @@ Since this is a completely static site with no backend dependencies or build ste
 
 - **Email:** [vanja.cekic.official@gmail.com](mailto:vanja.cekic.official@gmail.com)
 - **LinkedIn:** [Vanja Cekić](https://www.linkedin.com/in/vanja-cekic-551364361/)
-- **GitHub:** [@imakamai](https://github.com/imakamai)
+- **GitHub:** [@vanja-cekic](https://github.com/vanja-cekic)
