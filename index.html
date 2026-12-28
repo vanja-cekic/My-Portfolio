@@ -34,20 +34,50 @@
 
     <!-- Hero Section -->
     <header id="hero" class="section hero-section">
-        <div class="hero-content">
-            <h1 class="hero-title">Vanja Cekić</h1>
-            <h2 class="hero-role">IT Engineer. Backend Developer.</h2>
-            <p class="hero-subtitle">Software Engineer specializing in backend development and system automation with a strong focus on building scalable architectures.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-dark">View Projects</a>
-                <a href="Vanja Cekić CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <h1 class="hero-title">Vanja Cekić</h1>
+                <h2 class="hero-role">IT Engineer. Backend Developer.</h2>
+                <p class="hero-subtitle">Software Engineer specializing in backend development and system automation with a strong focus on building scalable architectures.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-dark">View Projects</a>
+                    <details class="hero-cv" id="hero-cv">
+                        <summary class="btn btn-outline">Download CV <span class="hero-cv-chevron" aria-hidden="true"></span></summary>
+                        <ul class="hero-cv-links">
+                            <li><a href="Vanja%20Cekic%20Englishl%20CV%20Resume.pdf" download="Vanja Cekic CV - English.pdf" hreflang="en">English (EN)</a></li>
+                            <li><a href="Serbian%20CV%20Resume.pdf" download="Vanja Cekic CV - Serbian.pdf" hreflang="sr">Serbian (SR)</a></li>
+                        </ul>
+                    </details>
+                </div>
+                <ul class="hero-stack" aria-label="Technology stack">
+                    <li>C#</li>
+                    <li>.NET</li>
+                    <li>Python</li>
+                    <li>React</li>
+                    <li>SQL</li>
+                    <li>Azure</li>
+                </ul>
             </div>
+            <figure class="hero-editor">
+                <figcaption><span>Program.cs</span><span>C#</span></figcaption>
+                <pre><code>app.<span class="code-method">MapGet</span>(<span class="code-string">"/projects/{id:int}"</span>,
+    <span class="code-keyword">async</span> (<span class="code-keyword">int</span> id, <span class="code-type">ProjectDb</span> db) =&gt;
+{
+    <span class="code-keyword">var</span> project = <span class="code-keyword">await</span> db.Projects
+        .<span class="code-method">FindAsync</span>(id);
+
+    <span class="code-keyword">return</span> project <span class="code-keyword">is null</span>
+        ? <span class="code-type">Results</span>.<span class="code-method">NotFound</span>()
+        : <span class="code-type">Results</span>.<span class="code-method">Ok</span>(project);
+});</code></pre>
+            </figure>
         </div>
+        <a class="hero-scroll" href="#projects" aria-label="Scroll to Projects"></a>
     </header>
 
     <!-- Professional Profile Section -->
     <section id="profile" class="section bg-light">
-        <div class="container two-col">
+        <div class="container">
             <div class="col-title">
                 <h2 class="section-title">Profile.</h2>
             </div>
@@ -68,73 +98,65 @@
                 <h2 class="section-title">Projects.</h2>
             </div>
             <div class="projects-list">
-                <!-- Kaimai Project -->
-                <article class="project-item project-featured">
-                    <div class="project-info">
-                        <h3>Kaimai</h3>
+                <!-- DevFrame Project -->
+                <article class="project-featured" aria-labelledby="devframe-title">
+                    <div class="project-featured-copy">
                         <p class="project-label">Project Planning Web Application</p>
-                    </div>
-                    <div class="project-details">
-                        <p>Designed and developed a project planning workspace for programmers and small teams. Organize software projects into processes and tasks, set priorities, and track progress through timelines and status cards.</p>
+                        <h3 id="devframe-title">DevFrame</h3>
+                        <p>I built DevFrame to help developers and small teams organize software projects into processes and tasks, set priorities, and track progress.</p>
+                        <a class="project-featured-link" href="https://devframe.dev/" target="_blank" rel="noopener noreferrer">Visit DevFrame <span aria-hidden="true">↗</span></a>
                         <ul class="project-features">
-                            <li>Project overviews and detailed planning pages</li>
-                            <li>Process progress tracking and prioritized tasks</li>
-                            <li>Profile settings and three themes: White, Wine, and Black</li>
+                            <li>Project dashboards and detailed planning pages</li>
+                            <li>Timelines, status cards, and task priorities</li>
+                            <li>Four themes: Warm Ivory, Wine, Midnight Blue, and Obsidian Dark</li>
                         </ul>
-                        <p class="project-roadmap">Planned updates: a desktop app and an AI generator that turns project descriptions, images, and documents into processes and tasks.</p>
+                        <p class="project-roadmap"><strong>On the roadmap.</strong> Windows and macOS apps and an AI generator that builds a plan from descriptions, images, and documents.</p>
                     </div>
                     <div class="project-gallery">
-                        <figure>
-                            <a href="imgs/kaimai-overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Kaimai project overview">
-                                <img src="imgs/kaimai-overview.png" alt="Kaimai landing page showing the project planner and its planning features" loading="lazy" width="2508" height="1322">
+                        <figure class="project-gallery-cover">
+                            <a href="imgs/devframe-landing.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size DevFrame landing page screenshot">
+                                <img src="imgs/devframe-landing.jpg" alt="DevFrame landing page with an interactive preview of projects, processes, and tasks" loading="lazy" width="1280" height="850">
                             </a>
-                            <figcaption>Project workspace and planning features</figcaption>
+                            <figcaption>DevFrame landing page</figcaption>
                         </figure>
                         <figure>
-                            <a href="imgs/kaimai-themes-roadmap.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Kaimai themes and roadmap">
-                                <img src="imgs/kaimai-themes-roadmap.png" alt="Kaimai White, Wine, and Black themes with a preview of the planned AI project generator" loading="lazy" width="2495" height="1327">
+                            <a href="imgs/devframe-planner.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size DevFrame planner screenshot">
+                                <img src="imgs/devframe-planner.png" alt="DevFrame planner dashboard in the Warm Ivory theme" loading="lazy" width="1440" height="1080">
                             </a>
-                            <figcaption>Three themes and the planned AI generator</figcaption>
+                            <figcaption>Planner dashboard in Warm Ivory</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="imgs/devframe-project.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size DevFrame project screenshot">
+                                <img src="imgs/devframe-project.png" alt="DevFrame project details in the Midnight Blue theme" loading="lazy" width="1440" height="1080">
+                            </a>
+                            <figcaption>Project details in Midnight Blue</figcaption>
                         </figure>
                     </div>
                 </article>
-                <!-- Project 1 -->
-                <div class="project-item">
-                    <div class="project-info">
-                        <h3>Dog Show Management System</h3>
+                <div class="project-grid">
+                    <article class="project-item">
                         <p class="project-label">Graduation Thesis</p>
-                    </div>
-                    <div class="project-details">
-                        <p>Designed and developed a comprehensive full-stack system for event management. Implemented complex business logic for registrations and data organization. Architected a stable and scalable database structure.</p>
+                        <h3>Dog Show Management System</h3>
+                        <p>I built a full-stack system for managing dog shows, handling registrations, and organizing event data. I also designed the database behind it.</p>
                         <div class="project-links">
-                            <a href="https://github.com/imakamai/VC-DogShow-Web" target="_blank">Frontend GitHub &uarr;</a>
-                            <a href="https://github.com/imakamai/VC-Dog-Show" target="_blank">Backend GitHub &uarr;</a>
+                            <a href="https://github.com/imakamai/VC-DogShow-Web" target="_blank" rel="noopener noreferrer">Frontend GitHub <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/imakamai/VC-Dog-Show" target="_blank" rel="noopener noreferrer">Backend GitHub <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-item">
-                    <div class="project-info">
-                        <h3>To-Do Web Application</h3>
+                    </article>
+                    <article class="project-item">
                         <p class="project-label">Full-Stack Application</p>
-                    </div>
-                    <div class="project-details">
-                        <p>Developed a full-stack task management application with a responsive user interface. Demonstrated proficiency in version control and clean code practices via GitHub.</p>
+                        <h3>To-Do Web Application</h3>
+                        <p>I built a full-stack web app for managing tasks, with an interface that adapts to desktop and mobile screens.</p>
                         <div class="project-links">
-                            <a href="https://github.com/imakamai/ToDo-WebApplication-Front" target="_blank">Frontend GitHub &uarr;</a>
-                            <a href="https://github.com/imakamai/ToDo-WebApplication" target="_blank">Backend GitHub &uarr;</a>
+                            <a href="https://github.com/imakamai/ToDo-WebApplication-Front" target="_blank" rel="noopener noreferrer">Frontend GitHub <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/imakamai/ToDo-WebApplication" target="_blank" rel="noopener noreferrer">Backend GitHub <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-item">
-                    <div class="project-info">
-                        <h3>System Automation & Architecture</h3>
+                    </article>
+                    <article class="project-item">
                         <p class="project-label">Custom Plugin & Scripts</p>
-                    </div>
-                    <div class="project-details">
-                        <p>Engineered a custom plugin for an ECS-based project. Automated internal document workflows using JavaScript.</p>
-                    </div>
+                        <h3>System Automation & Architecture</h3>
+                        <p>I built a custom plugin for an Entity Component System project and used JavaScript to automate internal document workflows.</p>
+                    </article>
                 </div>
             </div>
         </div>
@@ -142,7 +164,7 @@
 
     <!-- Technical Skills Section -->
     <section id="skills" class="section bg-light">
-        <div class="container two-col">
+        <div class="container">
             <div class="col-title">
                 <h2 class="section-title">Skills.</h2>
             </div>
@@ -178,7 +200,7 @@
     <!-- Experience & Education Section -->
     <section id="experience" class="section">
         <div class="container">
-            <h2 class="section-title" style="margin-bottom: 2rem;">Experience & Education.</h2>
+            <h2 class="section-title">Experience & Education.</h2>
             <div class="timeline-container">
                 <div class="timeline-box">
                     <p class="timeline-category">Professional Internships</p>
